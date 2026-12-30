@@ -25,3 +25,10 @@ print ("Years recorded: ", len(finals))
 print("Average: ", average)
 print("Spread: ",math.sqrt( total / years))
 print("Final price:", price)
+
+strike = 100
+total_payoff = 0
+
+for x in finals:
+    total_payoff = total_payoff + max(x - strike, 0)
+print("Option price:" , total_payoff / years)
