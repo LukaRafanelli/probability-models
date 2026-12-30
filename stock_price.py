@@ -6,12 +6,14 @@ days = 252
 price = 100
 years = 10_000
 finals = []
+r = 0.05 #interest rate on the money (ex. $1 today is worth $1.05 in a year)
+T = 1 #time until expiration, in years
 
 for _ in range (years):     # once per year
     price = 100     # reset to 100 for each year, fresh start
 
     for _ in range (days):        #once per day
-        daily_return = random.gauss(0, 0.01)
+        daily_return = random.gauss(r / days, 0.01)
         price = price * (1 + daily_return)
 
     finals.append(price)        # write down where we ended up
@@ -32,14 +34,12 @@ total_payoff = 0
 
 for x in finals:
     total_payoff = total_payoff + max(x - strike, 0)
-print("Option price:" , total_payoff / years)
+print("Option price:" , math.exp(-r * T) * total_payoff / years)
 
 #Black-Scholes check
 
 S = 100 #current stock price
-K = 100 # strike price
-T = 1 # time in years
-r = 0 #interest rate (free)
+K = strike # strike price
 sigma = 0.01 * math.sqrt(days)
 
 N = NormalDist().cdf
